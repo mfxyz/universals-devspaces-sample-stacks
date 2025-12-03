@@ -1,0 +1,40 @@
+{
+  "name": "example-stack",
+  "description": "Sample multi-repo stack pulled from a git repo, demons all available StackDef fields.",
+  "type": "web-app",
+  "platforms": ["linux", "windows"],
+  "ide": "vscode",
+  "steward": "jane@example.com>",
+  "folders": ["build", "tools"],
+  "defaultFolder": "example-dev",
+  "rootRepoIndex": 0,
+  "extensionsMode": "prompt",
+  "permitCustomFolder": false,
+  "extensions": ["bierner.markdown-preview-github-styles"],
+  "repos": [
+    {
+      "name": "app",
+      "url": "https://github.com/example/app.git",
+      "role": "frontend",
+      "setupTask": "bun: install",
+      "setupMode": "prompt"
+    },
+    {
+      "name": "api",
+      "folder": "services/api",
+      "url": "https://github.com/example/api.git",
+      "role": "backend",
+      "remotes": [
+        {
+          "name": "upstream",
+          "url": "https://github.com/example/api-upstream.git"
+        }
+      ]
+    },
+    {
+      "name": "infra",
+      "url": "https://github.com/example/infra.git",
+      "role": "infrastructure"
+    }
+  ]
+}
