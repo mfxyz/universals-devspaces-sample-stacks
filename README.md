@@ -20,6 +20,7 @@ Each corresponds to one Stack and will be displayed in the Stack Picker when cre
 - an optional `type`, `ide`, `platforms`, and `steward` to help identify it
 - an optional `folders` array to pre-create directories in the Workspace root
 - _N_ repos, each with a `name` and `url` field which can
+  - specify a `branch` to clone (falls back to the repo's default branch)
   - define additional remotes via `remotes` array
   - specify a `folder` to control where it's cloned relative to Workspace root
   - run `setupTask` (matching a VS Code task label in `.vscode/tasks.json`) or `setupCommand` (string or array), to auto-run post-clone

@@ -15,6 +15,7 @@
     {
       "name": "app",
       "url": "https://github.com/example/app.git",
+      "branch": "develop",
       "role": "frontend",
       "setupTask": "bun: install",
       "setupMode": "prompt"
