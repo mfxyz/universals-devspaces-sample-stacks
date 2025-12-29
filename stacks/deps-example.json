@@ -1,0 +1,128 @@
+{
+  "name": "Dependencies Example Stack",
+  "description": "Example stack demonstrating environmental dependencies and OS-aware commands",
+  "type": "Full-Stack Web",
+  "ide": "VS Code",
+  "platforms": "Cross-platform",
+  "steward": "DevSpaces Team",
+  
+  "dependencies": [
+    "git",
+    {
+      "name": "node",
+      "version": ">=18.0.0",
+      "required": true,
+      "installer": {
+        "windows": "winget install OpenJS.NodeJS",
+        "macos": "brew install node",
+        "linux": "curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash - && sudo apt-get install -y nodejs"
+      }
+    },
+    {
+      "name": "docker",
+      "version": ">=20.0.0",
+      "required": false,
+      "installer": {
+        "windows": "winget install Docker.DockerDesktop",
+        "macos": "brew install --cask docker",
+        "linux": "curl -fsSL https://get.docker.com | sh"
+      }
+    }
+  ],
+  
+  "devDependencies": [
+    "typescript",
+    {
+      "name": "bun",
+      "version": ">=1.0.0",
+      "installer": {
+        "windows": "powershell -c \"irm bun.sh/install.ps1 | iex\"",
+        "macos": "brew install bun",
+        "linux": "curl -fsSL https://bun.sh/install | bash"
+      }
+    }
+  ],
+  
+  "setupCommands": [
+    {
+      "name": "Install Node.js (Windows)",
+      "type": "shell",
+      "event": "afterCreation",
+      "command": "winget install OpenJS.NodeJS --silent",
+      "os": "windows",
+      "continueOnError": true,
+      "prompt": true
+    },
+    {
+      "name": "Install Node.js (macOS)", 
+      "type": "shell",
+      "event": "afterCreation",
+      "command": "brew install node",
+      "os": "macos",
+      "continueOnError": true,
+      "prompt": true
+    },
+    {
+      "name": "Install Node.js (Linux)",
+      "type": "shell", 
+      "event": "afterCreation",
+      "command": "curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash - && sudo apt-get install -y nodejs",
+      "os": "linux",
+      "continueOnError": true,
+      "prompt": true
+    },
+    {
+      "name": "Verify Node.js installation",
+      "type": "shell",
+      "event": "afterRepos",
+      "command": "node --version && npm --version"
+    }
+  ],
+  
+  "repos": [
+    {
+      "name": "frontend",
+      "url": "https://github.com/example/frontend.git",
+      "folder": "packages/frontend",
+      "dependencies": ["node", "typescript"],
+      "setupCommands": [
+        {
+          "name": "Install dependencies", 
+          "type": "shell",
+          "event": "afterClone",
+          "command": "npm install"
+        },
+        {
+          "name": "Build project",
+          "type": "shell", 
+          "event": "afterClone",
+          "command": "npm run build",
+          "continueOnError": true
+        }
+      ]
+    },
+    {
+      "name": "backend",
+      "url": "https://github.com/example/backend.git", 
+      "folder": "packages/backend",
+      "dependencies": ["node", "docker"],
+      "devDependencies": ["bun"],
+      "setupCommands": [
+        {
+          "name": "Install with Bun",
+          "type": "shell",
+          "event": "afterClone", 
+          "command": "bun install"
+        },
+        {
+          "name": "Start development environment",
+          "type": "shell",
+          "event": "afterClone",
+          "command": "docker compose up -d",
+          "continueOnError": true,
+          "prompt": true
+        }
+      ]
+    }
+  ]
+}

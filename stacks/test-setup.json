@@ -1,0 +1,45 @@
+{
+  "id": "test-setup",
+  "name": "Test Setup Commands",
+  "description": "Test stack for the new unified setup command system",
+  "type": "test",
+  "ide": "vscode",
+  "steward": "@devspaces",
+  "platforms": "win",
+  "defaultFolder": "test-setup",
+  "rootRepoIndex": 0,
+  "setupCommands": [
+    {
+      "name": "Root workspace setup",
+      "type": "shell",
+      "event": "afterCreation",
+      "command": "echo 'Workspace created!'"
+    },
+    {
+      "name": "Invalid workspace command",
+      "type": "shell", 
+      "event": "beforeClone",
+      "command": "echo 'This should fail validation!'"
+    }
+  ],
+  "repos": [
+    {
+      "name": "test-repo",
+      "url": "https://github.com/microsoft/vscode",
+      "setupCommands": [
+        {
+          "name": "Before clone setup",
+          "type": "shell",
+          "event": "beforeClone", 
+          "command": "echo 'About to clone test-repo'"
+        },
+        {
+          "name": "Invalid repo command", 
+          "type": "shell",
+          "event": "afterCreation",
+          "command": "echo 'This should fail validation!'"
+        }
+      ]
+    }
+  ]
+}

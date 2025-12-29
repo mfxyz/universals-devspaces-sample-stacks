@@ -1,0 +1,45 @@
+{
+  "id": "broken-example",
+  "name": "Broken Example Stack",
+  "description": "Example stack with validation errors for testing validation system",
+  "type": "example",
+  "ide": "vscode",
+  "steward": "@devspaces",
+  "platforms": "win",
+  "defaultFolder": "broken-example",
+  "rootRepoIndex": 0,
+  "setupCommands": [
+    {
+      "name": "Invalid workspace command using repo event",
+      "type": "shell",
+      "event": "beforeClone",
+      "command": "echo 'This should fail - beforeClone is only for repos'"
+    },
+    {
+      "name": "Another invalid workspace command",
+      "type": "shell", 
+      "event": "afterClone",
+      "command": "echo 'This should also fail - afterClone is only for repos'"
+    }
+  ],
+  "repos": [
+    {
+      "name": "example-repo",
+      "url": "https://github.com/microsoft/vscode",
+      "setupCommands": [
+        {
+          "name": "Invalid repo command using workspace event",
+          "type": "shell",
+          "event": "afterCreation",
+          "command": "echo 'This should fail - afterCreation is only for workspace'"
+        },
+        {
+          "name": "Another invalid repo command",
+          "type": "shell",
+          "event": "newWindow", 
+          "command": "echo 'This should also fail - newWindow is only for workspace'"
+        }
+      ]
+    }
+  ]
+}
