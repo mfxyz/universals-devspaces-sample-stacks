@@ -4,7 +4,7 @@
   "type": "web-app",
   "platforms": ["linux", "windows"],
   "ide": "vscode",
-  "steward": "jane@example.com>",
+  "steward": "jane@example.com",
   "folders": ["build", "tools"],
   "defaultFolder": "example-dev",
   "rootRepoIndex": 0,
